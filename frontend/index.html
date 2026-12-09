@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FinSight AI - Finance Dashboard</title>
+    <link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d9488'/%3E%3Cpath d='M17 45 L45 17 M26 17 H45 V36' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body style="visibility: hidden;">
+
+    <!-- DASHBOARD HEADER -->
+
+    <header class="dashboard-header">
+
+        <div class="header-content">
+
+            <div class="header-brand">
+
+                <div class="brand-icon">↗</div>
+
+                <div>
+
+                    <h1>FinSight AI</h1>
+
+                    <p>Intelligent Personal Finance Dashboard</p>
+
+                </div>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div class="profile-avatar"
+                     id="profile-avatar"
+                     aria-hidden="true">
+                    U
+                </div>
+
+                <div class="profile-details">
+
+                    <p id="profile-name">
+                        Loading...
+                    </p>
+
+                    <p class="profile-label">
+                        My Account
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="logout-button">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav"
+             aria-label="Dashboard navigation">
+
+            <a href="#overview">
+
+                <span class="nav-icon">🏠</span>
+
+                Overview
+
+            </a>
+
+            <a href="#transactions">
+
+                <span class="nav-icon">💳</span>
+
+                Transactions
+
+            </a>
+
+            <a href="#transaction-history">
+
+                <span class="nav-icon">📋</span>
+
+                Transaction History
+
+            </a>
+
+            <a href="#analytics">
+
+                <span class="nav-icon">📊</span>
+
+                Expense Analytics
+
+            </a>
+
+            <a href="#monthly-trends">
+
+                <span class="nav-icon">📈</span>
+
+                Monthly Trends
+
+            </a>
+
+            <a href="#ai-prediction">
+
+                <span class="nav-icon">🧠</span>
+
+                AI Prediction
+
+            </a>
+
+            <a href="#ml-performance">
+
+                <span class="nav-icon">🎯</span>
+
+                ML Performance
+
+            </a>
+
+            <a href="#financial-insights">
+
+                <span class="nav-icon">💡</span>
+
+                Financial Insights
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <h4>FinSight AI</h4>
+
+            <p>
+                Track. Analyse. Predict.
+                <br>
+                Your personal finance workspace.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="container">
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section"
+                 id="overview">
+
+            <span class="welcome-badge">
+
+                PERSONAL FINANCE WORKSPACE
+
+            </span>
+
+            <h2>
+
+                Welcome,
+                <span id="welcome-name">User</span>! 👋
+
+            </h2>
+
+            <p>
+
+                Here's your personalised financial overview.
+                Track your income, manage expenses and explore
+                machine learning-powered financial predictions.
+
+            </p>
+
+        </section>
+
+
+        <!-- FINANCIAL SUMMARY -->
+
+        <section class="summary"
+                 aria-label="Financial summary">
+
+            <div class="card income">
+
+                <div class="card-icon"
+                     aria-hidden="true">
+
+                    ↗
+
+                </div>
+
+                <h3>Total Income</h3>
+
+                <h2 id="total-income">₹0</h2>
+
+                <p class="card-description">
+
+                    All recorded income
+
+                </p>
+
+            </div>
+
+            <div class="card expense">
+
+                <div class="card-icon"
+                     aria-hidden="true">
+
+                    ↘
+
+                </div>
+
+                <h3>Total Expenses</h3>
+
+                <h2 id="total-expenses">₹0</h2>
+
+                <p class="card-description">
+
+                    All recorded spending
+
+                </p>
+
+            </div>
+
+            <div class="card balance">
+
+                <div class="card-icon"
+                     aria-hidden="true">
+
+                    ₹
+
+                </div>
+
+                <h3>Available Balance</h3>
+
+                <h2 id="balance">₹0</h2>
+
+                <p class="card-description">
+
+                    Income minus expenses
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MONTHLY INCOME AND EXPENSE TRENDS -->
+
+        <section class="trends-section"
+                 id="monthly-trends">
+
+            <h2>📈 Monthly Income &amp; Expense Trends</h2>
+
+            <p class="trends-subtitle">
+
+                Track your monthly financial performance.
+
+            </p>
+
+            <div class="latest-month">
+
+                Latest Recorded Month:
+
+                <strong id="latest-month">
+
+                    Loading...
+
+                </strong>
+
+            </div>
+
+            <div class="trends-summary">
+
+                <div class="trend-card monthly-income">
+
+                    <h3>Monthly Income</h3>
+
+                    <h2 id="monthly-income">₹0</h2>
+
+                </div>
+
+                <div class="trend-card monthly-expense">
+
+                    <h3>Monthly Expenses</h3>
+
+                    <h2 id="monthly-expenses">₹0</h2>
+
+                </div>
+
+                <div class="trend-card monthly-balance">
+
+                    <h3>Monthly Balance</h3>
+
+                    <h2 id="monthly-balance">₹0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="trends-chart-card">
+
+                <h3>Income vs Expenses</h3>
+
+                <div class="trends-chart-container">
+
+                    <canvas id="monthly-trends-chart"
+                            role="img"
+                            aria-label="Monthly income and expenses chart">
+                    </canvas>
+
+                </div>
+
+                <p id="trends-message">
+
+                    Loading monthly financial data...
+
+                </p>
+
+            </div>
+
+            <div class="trends-footer">
+
+                <p>
+
+                    Total Recorded Months:
+
+                    <strong id="total-months">0</strong>
+
+                </p>
+
+                <p>
+
+                    Based on actual recorded transactions
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONALISED AI PREDICTION -->
+
+        <section class="dynamic-prediction-section"
+                 id="ai-prediction">
+
+            <h2>🧠 Personalised Expense Prediction</h2>
+
+            <p class="dynamic-subtitle">
+
+                Machine learning prediction using your
+                recorded monthly expenses.
+
+            </p>
+
+            <div class="dynamic-prediction-card">
+
+                <p>Prediction Month</p>
+
+                <h3 id="dynamic-prediction-month">
+
+                    Loading...
+
+                </h3>
+
+                <p>Estimated Next Month Expense</p>
+
+                <h2 id="dynamic-predicted-expense">
+
+                    Loading...
+
+                </h2>
+
+                <p>
+
+                    Algorithm:
+
+                    <strong id="dynamic-algorithm">
+
+                        Linear Regression
+
+                    </strong>
+
+                </p>
+
+                <p>
+
+                    Data Source:
+
+                    <strong id="dynamic-data-source">
+
+                        MySQL Database
+
+                    </strong>
+
+                </p>
+
+                <div class="dynamic-status-card">
+
+                    <h3>Prediction Status</h3>
+
+                    <h2 id="dynamic-status">
+
+                        Loading...
+
+                    </h2>
+
+                    <p id="dynamic-message">
+
+                        Analysing historical expenses...
+
+                    </p>
+
+                </div>
+
+                <div class="data-availability">
+
+                    <h3>Historical Data Availability</h3>
+
+                    <h2 id="available-months">
+
+                        0 / 6 months
+
+                    </h2>
+
+                    <div class="progress-bar">
+
+                        <div id="dynamic-progress"
+                             class="dynamic-progress-fill">
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        Minimum 6 consecutive completed
+                        months required.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="dynamic-footer">
+
+                Estimates are based on recorded data,
+                which may include synthetic test records.
+                Predictions are not guaranteed.
+
+            </p>
+
+        </section>
+
+
+        <!-- SAMPLE AI EXPENSE PREDICTION -->
+
+        <section class="prediction-section">
+
+            <h2>🤖 Sample AI Expense Prediction</h2>
+
+            <p>Estimated Expense from Sample Dataset</p>
+
+            <h2 id="predicted-expense">
+
+                Loading...
+
+            </h2>
+
+            <p>
+
+                Algorithm:
+
+                <strong id="prediction-algorithm">
+
+                    Linear Regression
+
+                </strong>
+
+            </p>
+
+            <div class="prediction-footer">
+
+                Powered by Machine Learning
+                <br>
+                Based on Sample Dataset
+                <br><br>
+
+                This is a demonstration of the prediction
+                model, not your personal expense forecast.
+
+            </div>
+
+        </section>
+
+
+        <!-- SMART FINANCIAL INSIGHTS -->
+
+        <section class="insights-section"
+                 id="financial-insights">
+
+            <h2>💡 Smart Financial Insights</h2>
+
+            <div class="insights-grid">
+
+                <div class="insight-card">
+
+                    <h3>Savings Rate</h3>
+
+                    <h2 id="savings-rate">0%</h2>
+
+                    <div class="progress-bar">
+
+                        <div id="savings-progress"
+                             class="progress-fill savings-fill">
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        Percentage of recorded income saved
+
+                    </p>
+
+                </div>
+
+                <div class="insight-card">
+
+                    <h3>Expense Ratio</h3>
+
+                    <h2 id="expense-ratio">0%</h2>
+
+                    <div class="progress-bar">
+
+                        <div id="expense-progress"
+                             class="progress-fill expense-fill">
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        Percentage of recorded income spent
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="financial-status-card">
+
+                <h3>Financial Status</h3>
+
+                <h2 id="financial-status">
+
+                    Loading...
+
+                </h2>
+
+                <div class="recommendation-box">
+
+                    <h3>📌 Financial Recommendation</h3>
+
+                    <p id="financial-recommendation">
+
+                        Loading financial insights...
+
+                    </p>
+
+                </div>
+
+                <p class="insights-footer">
+
+                    Rule-based analysis of all recorded
+                    transactions.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINANCIAL OVERVIEW CHART -->
+
+        <section class="chart-section">
+
+            <h2>Financial Overview</h2>
+
+            <canvas id="finance-chart"
+                    role="img"
+                    aria-label="Total income and expenses chart">
+            </canvas>
+
+        </section>
+
+
+        <!-- CATEGORY-WISE EXPENSE ANALYSIS -->
+
+        <section class="analytics-section"
+                 id="analytics">
+
+            <h2>📊 Category-wise Expense Analysis</h2>
+
+            <div class="analytics-summary">
+
+                <div class="analytics-card">
+
+                    <h3>Total Expenses</h3>
+
+                    <h2 id="analytics-total-expenses">
+
+                        ₹0
+
+                    </h2>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <h3>Expense Categories</h3>
+
+                    <h2 id="total-categories">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="analytics-content">
+
+                <div class="category-chart-container">
+
+                    <canvas id="category-chart"
+                            role="img"
+                            aria-label="Expense category breakdown chart">
+                    </canvas>
+
+                </div>
+
+                <div class="category-breakdown">
+
+                    <h3>Spending Breakdown</h3>
+
+                    <div id="category-list">
+
+                        Loading categories...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="highest-category-card">
+
+                <h3>🏆 Highest Spending Category</h3>
+
+                <h2 id="highest-category">
+
+                    Loading...
+
+                </h2>
+
+                <p id="highest-category-amount">
+
+                    ₹0
+
+                </p>
+
+                <div class="progress-bar">
+
+                    <div id="highest-category-progress"
+                         class="category-progress-fill">
+                    </div>
+
+                </div>
+
+                <p class="analytics-footer">
+
+                    Based on all recorded expense transactions.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ML MODEL PERFORMANCE -->
+
+        <section class="evaluation-section"
+                 id="ml-performance">
+
+            <h2>🎯 ML Model Performance</h2>
+
+            <p class="evaluation-subtitle">
+
+                Evaluate prediction errors using
+                historical financial data.
+
+            </p>
+
+            <div class="evaluation-metrics">
+
+                <div class="metric-card mae-card">
+
+                    <h3>Mean Absolute Error</h3>
+
+                    <h2 id="mae-value">Loading...</h2>
+
+                    <p>Average absolute prediction error</p>
+
+                </div>
+
+                <div class="metric-card rmse-card">
+
+                    <h3>Root Mean Squared Error</h3>
+
+                    <h2 id="rmse-value">Loading...</h2>
+
+                    <p>Greater penalty for large errors</p>
+
+                </div>
+
+                <div class="metric-card">
+
+                    <h3>Historical Months</h3>
+
+                    <h2 id="evaluation-months">0</h2>
+
+                </div>
+
+                <div class="metric-card">
+
+                    <h3>Tested Months</h3>
+
+                    <h2 id="tested-months">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="evaluation-chart-card">
+
+                <h3>Actual vs Predicted Expenses</h3>
+
+                <div class="evaluation-chart-container">
+
+                    <canvas id="evaluation-chart"
+                            role="img"
+                            aria-label="Actual and predicted expenses chart">
+                    </canvas>
+
+                </div>
+
+                <p id="evaluation-message">
+
+                    Loading model evaluation results...
+
+                </p>
+
+            </div>
+
+            <div class="evaluation-table-card">
+
+                <h3>Prediction Error Breakdown</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Month</th>
+
+                                <th>Actual Expense</th>
+
+                                <th>Predicted Expense</th>
+
+                                <th>Absolute Error</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="evaluation-table">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="evaluation-footer">
+
+                <p>
+
+                    Evaluation Method:
+
+                    <strong id="evaluation-method">
+
+                        Walk-forward validation
+
+                    </strong>
+
+                </p>
+
+                <p>
+
+                    Forecast Horizon:
+
+                    <strong id="forecast-horizon">
+
+                        2 months
+
+                    </strong>
+
+                </p>
+
+                <p>
+
+                    Evaluation results depend on data quality
+                    and the number of tested months.
+                    Synthetic test results do not establish
+                    real-world accuracy.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD TRANSACTION -->
+
+        <section class="form-section"
+                 id="transactions">
+
+            <h2>💳 Add Transaction</h2>
+
+            <p class="form-subtitle">
+
+                Record your income and expenses to keep
+                your financial dashboard up to date.
+
+            </p>
+
+            <form id="transaction-form">
+
+                <div class="form-field">
+
+                    <label for="amount">Amount (₹)</label>
+
+                    <input type="number"
+                           id="amount"
+                           placeholder="Enter amount"
+                           min="0.01"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="transaction-type">
+
+                        Transaction Type
+
+                    </label>
+
+                    <select id="transaction-type"
+                            required>
+
+                        <option value="income">
+
+                            Income
+
+                        </option>
+
+                        <option value="expense">
+
+                            Expense
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="category">Category</label>
+
+                    <input type="text"
+                           id="category"
+                           placeholder="Salary, Food, Travel..."
+                           required>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="description">
+
+                        Description
+
+                    </label>
+
+                    <input type="text"
+                           id="description"
+                           placeholder="Transaction description">
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="transaction-date">
+
+                        Transaction Date
+
+                    </label>
+
+                    <input type="date"
+                           id="transaction-date"
+                           required>
+
+                </div>
+
+                <button type="submit">
+
+                    Add Transaction
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="transaction-section"
+                 id="transaction-history">
+
+            <h2>📋 Transaction History</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Amount</th>
+
+                            <th>Type</th>
+
+                            <th>Category</th>
+
+                            <th>Description</th>
+
+                            <th>Date</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transaction-table">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            FinSight AI | Intelligent Personal Finance Management
+
+        </p>
+
+    </footer>
+
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+.env
+*.env
+.env.*
+!.env.example
+
+venv/
+.venv/
+env/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.vscode/
+.idea/
+
+*.log
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+.DS_Store
+Thumbs.db
+
+.pytest_cache/
+.coverage
+
+# Allow database schema for GitHub
+!/schema.sql
+# Generated machine learning model
+/ml_models/expense_model.pkl
